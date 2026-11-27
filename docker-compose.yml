@@ -1,0 +1,6 @@
+services:
+  toddlermail:
+    build: .
+    restart: unless-stopped
+    ports:
+      - 80

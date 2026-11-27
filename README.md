@@ -16,3 +16,7 @@ Needs Node 22.22+ or 24.15+ (see `.nvmrc`).
     npm start          # http://localhost:4200
 
 Change what the friends call your child in `src/app/data/contacts.ts` (`KID_NAME`).
+
+## Docker / Dokploy
+
+`docker compose up -d --build` builds the app and serves it with nginx on container port 80. In Dokploy, create a Compose service from this repo and point a domain at the `toddlermail` service on port 80.
