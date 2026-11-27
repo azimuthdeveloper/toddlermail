@@ -1,0 +1,63 @@
+<div class="app"
+  [class.show-mailboxes]="store.showMailboxes()"
+  [class.has-detail]="!!store.selected()"
+  [class.calendar-mode]="isCalendar()">
+
+  <aside class="pane sidebar">
+    <header class="bar"><span class="bar-spacer"></span></header>
+    <div class="scroll">
+      <h1 class="large-title">Mailboxes</h1>
+      <nav class="group">
+        @for (b of boxes; track b.id) {
+          <button type="button" class="side-item" [class.active]="store.mailbox() === b.id" (click)="store.setMailbox(b.id)">
+            <app-icon [name]="b.icon" [size]="24" />
+            <span class="side-label">{{ b.label }}</span>
+            @if (count(b.id); as n) { <span class="side-count">{{ n }}</span> }
+            <app-icon class="side-chev" name="next" [size]="16" [weight]="2.5" />
+          </button>
+        }
+      </nav>
+      <nav class="group">
+        <button type="button" class="side-item" [class.active]="isCalendar()" (click)="store.setMailbox('calendar')">
+          <app-icon name="calendar" [size]="24" />
+          <span class="side-label">Calendar</span>
+          <app-icon class="side-chev" name="next" [size]="16" [weight]="2.5" />
+        </button>
+      </nav>
+    </div>
+  </aside>
+
+  <section class="pane list-pane">
+    @if (isCalendar()) {
+      <app-calendar />
+    } @else {
+      <app-mail-list />
+    }
+  </section>
+
+  @if (!isCalendar()) {
+    <section class="pane detail-pane">
+      @if (store.selected(); as m) {
+        @for (mail of [m]; track mail.id) {
+          <app-mail-reader [mail]="mail" />
+        }
+      } @else {
+        <div class="no-selection">
+          <div class="empty-emoji">✉️</div>
+          No Message Selected
+        </div>
+      }
+    </section>
+  }
+</div>
+
+@if (store.compose()) {
+  <app-compose />
+}
+
+@if (store.toast(); as t) {
+  <div class="toast" role="status">
+    @if (t.avatar) { <img [src]="t.avatar" alt="" /> }
+    {{ t.text }}
+  </div>
+}
